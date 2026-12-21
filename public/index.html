@@ -348,7 +348,8 @@
             <div class="om-hero-copy">
               <p class="eyebrow">Private access</p>
               <h1>Off-Market &amp; Exclusive Properties</h1>
-              <p class="om-lede">Some of the best homes in the GTA sell quietly, before they reach MLS or without ever being listed. Ammy Gill of Royal LePage Certified Realty can put you in front of them, whether you are buying or selling.</p>
+              <h1 style="font-size:1.75rem;line-height:1.25;margin:0 0 1rem;color:#12100e;">These properties are not in the market, and fall in the highway 413 expansion and other desirable areas in Ontario. Check this video out.</h1>
+<p class="om-lede">Some of the best homes in the GTA sell quietly, before they reach MLS or without ever being listed. Ammy Gill of Royal LePage Certified Realty can put you in front of them, whether you are buying or selling.</p>
               <ul class="om-points">
                 <li><strong>Early access.</strong> Hear about private opportunities first.</li>
                 <li><strong>Less noise.</strong> Fewer showings and no public sign on the lawn.</li>
@@ -370,6 +371,11 @@
         <div class="wrap om-body">
           <section id="om-listings-wrap" aria-labelledby="om-listings-h" hidden>
             <h2 id="om-listings-h">Available privately</h2>
+            <div style="margin:1rem 0 1.5rem;display:flex;gap:0.5rem;">
+              <button id="om-view-list" class="btn btn-primary" style="background:#d4b07a;color:#12100e;">List View</button>
+              <button id="om-view-map" class="btn" style="background:#f6f1e8;color:#12100e;border:1px solid #d4b07a;">Map View</button>
+            </div>
+            <div id="om-map" style="height:520px;border-radius:8px;margin-bottom:1.5rem;display:none;border:1px solid #e5e0d8;"></div>
             <ul id="om-listings" class="card-grid"></ul>
           </section>
           <p id="om-empty" class="om-empty">New private opportunities are shared with registered contacts first. Join the list below and you will hear about them before they go anywhere else.</p>

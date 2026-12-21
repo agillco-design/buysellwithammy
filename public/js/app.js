@@ -1103,6 +1103,89 @@ function renderBook(id) {
     }
   }
 
+
+// Off-Market map view
+var omMap, omMarkers = [];
+function initOffMarketMap(rows) {
+  if (typeof L === "undefined") return;
+  if (!omMap) {
+    omMap = L.map("om-map").setView([43.78, -79.75], 10);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(omMap);
+    // Approximate Highway 413 corridor (blue line based on reference maps)
+    var hwy413 = [
+      [43.52, -79.85], [43.58, -79.82], [43.65, -79.78], [43.72, -79.75],
+      [43.78, -79.72], [43.82, -79.68], [43.85, -79.62], [43.88, -79.55]
+    ];
+    L.polyline(hwy413, {color: "#1a73e8", weight: 5, opacity: 0.85}).addTo(omMap);
+    // Community labels
+    var communities = [
+      {name: "Georgetown", lat: 43.65, lng: -79.92},
+      {name: "Brampton", lat: 43.73, lng: -79.76},
+      {name: "Caledon", lat: 43.85, lng: -79.87},
+      {name: "Bolton", lat: 43.87, lng: -79.74},
+      {name: "Vaughan", lat: 43.84, lng: -79.53}
+    ];
+    communities.forEach(function (c) {
+      L.marker([c.lat, c.lng]).addTo(omMap).bindPopup("<strong>" + c.name + "</strong><br>Highway 413 corridor");
+    });
+  }
+  // Clear old markers
+  omMarkers.forEach(function (m) { omMap.removeLayer(m); });
+  omMarkers = [];
+  // Approximate property locations (Caledon / Humber / King-Kennedy area)
+  var locs = [
+    {id: "om-creditview-mayfield", lat: 43.78, lng: -79.85},
+    {id: "om-mississauga-mayfield", lat: 43.76, lng: -79.82},
+    {id: "om-creditview-rmd", lat: 43.79, lng: -79.84},
+    {id: "om-king-kennedy-rr", lat: 43.82, lng: -79.78},
+    {id: "om-king-kennedy-small", lat: 43.81, lng: -79.77},
+    {id: "om-humber-large", lat: 43.88, lng: -79.72},
+    {id: "om-humber-346", lat: 43.87, lng: -79.71},
+    {id: "om-humber-ranch", lat: 43.86, lng: -79.70},
+    {id: "om-humber-sidesplit", lat: 43.85, lng: -79.69}
+  ];
+  rows.forEach(function (row) {
+    var loc = locs.find(function (l) { return l.id === row.id; });
+    if (loc) {
+      var m = L.marker([loc.lat, loc.lng]).addTo(omMap)
+        .bindPopup("<strong>" + (row.neighbourhood || row.city) + "</strong><br>" + (row.priceNote || "Please Contact") + "<br>" + (row.sqft || ""));
+      omMarkers.push(m);
+    }
+  });
+  if (omMarkers.length) omMap.fitBounds(L.featureGroup(omMarkers).getBounds().pad(0.2));
+}
+function setupOffMarketViewToggle() {
+  var listBtn = document.getElementById("om-view-list");
+  var mapBtn = document.getElementById("om-view-map");
+  var mapEl = document.getElementById("om-map");
+  var listEl = document.getElementById("om-listings");
+  if (!listBtn || !mapBtn) return;
+  listBtn.onclick = function () {
+    mapEl.style.display = "none";
+    listEl.style.display = "";
+    listBtn.style.background = "#d4b07a";
+    mapBtn.style.background = "#f6f1e8";
+  };
+  mapBtn.onclick = function () {
+    mapEl.style.display = "block";
+    listEl.style.display = "none";
+    mapBtn.style.background = "#d4b07a";
+    listBtn.style.background = "#f6f1e8";
+    if (state.offMarket) {
+      if (typeof L === "undefined") {
+        var s = document.createElement("script");
+        s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+        s.onload = function () { initOffMarketMap(state.offMarket); };
+        document.head.appendChild(s);
+      } else {
+        initOffMarketMap(state.offMarket);
+      }
+    }
+  };
+}
+
 function renderOffMarket() {
   document.title = "Off-Market & Exclusive Properties | Ammy Gill, Realtor";
   var wrap = document.getElementById("om-listings-wrap");
@@ -1114,6 +1197,7 @@ function renderOffMarket() {
     empty.hidden = valid.length > 0;
     list.innerHTML = valid.map(function (row, index) { return "<li>" + offMarketCard(row, index) + "</li>"; }).join("");
     addOffMarketVideoButton();
+    setupOffMarketViewToggle();
   };
   if (state.offMarket) { show(state.offMarket); return; }
   loadJson("/data/off-market/listings.json").then(function (rows) {
