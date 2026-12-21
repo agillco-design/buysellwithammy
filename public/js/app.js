@@ -1076,6 +1076,33 @@ function renderBook(id) {
     "</div></div>";
 }
 
+
+  // Off-Market Highway 413 video button
+  function addOffMarketVideoButton() {
+    var existing = document.getElementById("offmarket-video-btn");
+    if (existing) existing.remove();
+    var container = document.getElementById("om-listings-wrap") || document.querySelector("#main") || document.body;
+    var btn = document.createElement("button");
+    btn.id = "offmarket-video-btn";
+    btn.innerHTML = "▶ Watch Highway 413 Corridor Overview";
+    btn.style.cssText = "display:block;margin:1.5rem auto 1.25rem;padding:0.85rem 1.7rem;background:#d4b07a;color:#12100e;border:none;border-radius:6px;font-weight:600;font-size:1.05rem;cursor:pointer;";
+    btn.onclick = function () {
+      var overlay = document.createElement("div");
+      overlay.style.cssText = "position:fixed;inset:0;background:rgba(18,16,14,0.94);z-index:9999;display:flex;align-items:center;justify-content:center;";
+      overlay.innerHTML = '<div style="position:relative;width:90%;max-width:960px;"><video controls autoplay style="width:100%;border-radius:8px;background:#000;" src="/videos/Highway-413-Corridor-Ammy-Gill.mp4"></video><button style="position:absolute;top:-14px;right:-14px;background:#d4b07a;color:#12100e;border:none;width:38px;height:38px;border-radius:50%;font-weight:bold;cursor:pointer;font-size:20px;line-height:1;">×</button></div>';
+      var closeBtn = overlay.querySelector("button");
+      closeBtn.onclick = function () { overlay.remove(); };
+      overlay.onclick = function (e) { if (e.target === overlay) overlay.remove(); };
+      document.body.appendChild(overlay);
+    };
+    var anchor = document.getElementById("om-listings") || container.firstChild;
+    if (anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(btn, anchor);
+    } else {
+      container.prepend(btn);
+    }
+  }
+
 function renderOffMarket() {
   document.title = "Off-Market & Exclusive Properties | Ammy Gill, Realtor";
   var wrap = document.getElementById("om-listings-wrap");
@@ -1086,6 +1113,7 @@ function renderOffMarket() {
     wrap.hidden = valid.length === 0;
     empty.hidden = valid.length > 0;
     list.innerHTML = valid.map(function (row, index) { return "<li>" + offMarketCard(row, index) + "</li>"; }).join("");
+    addOffMarketVideoButton();
   };
   if (state.offMarket) { show(state.offMarket); return; }
   loadJson("/data/off-market/listings.json").then(function (rows) {
