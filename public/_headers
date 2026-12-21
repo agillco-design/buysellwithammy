@@ -1,0 +1,13 @@
+/stats
+  X-Robots-Tag: noindex, nofollow
+/stats.html
+  X-Robots-Tag: noindex, nofollow
+/data/power-of-sale/sold.json
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: private, no-store
+/data/estate/sold.json
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: private, no-store
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

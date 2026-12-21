@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ammy Gill | Your Trusted &amp; Result-Driven Realtor</title>
+  <meta name="description" content="Ammy Gill, Your Trusted &amp; Result-Driven Realtor. Power of Sale, Estate Sale, Regular Sale, Lease, Pre-Construction, Commercial and Off Market deals across the GTA.">
+  <meta name="theme-color" content="#EC1E28">
+  <meta property="og:title" content="Ammy Gill | Your Trusted &amp; Result-Driven Realtor">
+  <meta property="og:description" content="First-time buyers, sellers, investors and buyers adding properties: I've got you covered. Power of Sale, Estate Sale, Regular Sale, Pre-Construction, Commercial &amp; Off Market deals across the GTA.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="/assets/hero-poster.jpg">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/vendor/leaflet.markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="/vendor/leaflet.markercluster/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/extras.css">
+  <script>
+    (function () {
+      var path = location.pathname.replace(/\/+$/, "") || "/";
+      var gated = path === "/vip" || path === "/register";
+      document.documentElement.dataset.entry = gated ? "vip" : "open";
+      if (!gated) return;
+      var unlocked = false;
+      try {
+        var raw = localStorage.getItem("posh.vip");
+        var data = raw ? JSON.parse(raw) : null;
+        unlocked = !!(data && data.ok === true);
+      } catch (err) { unlocked = false; }
+      if (!unlocked) document.documentElement.dataset.gate = "locked";
+    })();
+  </script>
+  <style>
+    .lead-layer { display: none; }
+    html[data-gate="locked"] .lead-layer { display: flex; }
+    html[data-gate="locked"] #site-shell { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="lead-layer" class="lead-layer" role="dialog" aria-modal="true" aria-labelledby="lead-heading">
+    <div class="lead-card">
+      <button type="button" class="lead-close" id="lead-close" aria-label="Close sign-up">&times;</button>
+      <div class="lead-brand">
+        <img class="headshot" src="/assets/ammy-headshot.png" width="517" height="517" alt="Ammy Gill">
+        <img class="logo" src="/assets/royal-lepage-logo.png" width="373" height="179" alt="Royal LePage Certified Realty">
+      </div>
+      <h1 id="lead-heading">GTA Power of Sale Homes</h1>
+      <p id="lead-lede" class="lede">Hand-picked by Ammy Gill. Leave your name, phone, and email to open this list.</p>
+      <form id="vip-form" name="vip-leads" method="POST" action="/" novalidate>
+        <input type="hidden" name="form-name" value="vip-leads">
+        <input type="hidden" name="subject" value="New VIP lead from Power of Sale Homes">
+        <p class="hp"><label>Don't fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required>
+          <p class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required>
+          <p class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required>
+          <p class="field-error" hidden></p>
+        </div>
+        <div class="field consent">
+          <input id="consent" name="consent" type="checkbox" value="yes">
+          <label for="consent">You can contact me about power-of-sale homes. This is optional.</label>
+        </div>
+        <p id="form-alert" class="form-alert" hidden></p>
+        <button class="btn btn-primary" type="submit">Continue</button>
+        <p class="form-fine">Prefer to talk? Call <a href="tel:+16478789898" data-cta="call">647-878-9898</a> or email <a href="mailto:Agillco@gmail.com" data-cta="email">Agillco@gmail.com</a>.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Static copy so Netlify Forms detects vip-leads. Field names match the form above. -->
+  <form name="vip-leads" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="vip-leads">
+    <input type="hidden" name="subject" value="New VIP lead from Power of Sale Homes">
+    <input name="bot-field">
+    <input type="text" name="name">
+    <input type="tel" name="phone">
+    <input type="email" name="email">
+    <input type="checkbox" name="consent" value="yes">
+  </form>
+
+  <div id="site-shell">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#/">
+          <img src="/assets/royal-lepage-logo.png" width="373" height="179" alt="Royal LePage Certified Realty">
+          <span class="site-name"><span class="site-name-main">Ammy Gill</span><span class="site-name-sub">Your Trusted &amp; Result-Driven Realtor</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="header-phone" href="tel:+16478789898" data-cta="call">647-878-9898</a>
+          <a href="#/c/power-of-sale" data-nav="listings">Homes</a>
+          <a href="#/c/power-of-sale/sold" data-nav="sold">Sold</a>
+          <a href="#/favourites" data-nav="favourites" id="fav-link">Favourites <span class="fav-count" data-fav-count>0</span><span class="visually-hidden"> saved</span></a>
+          <a class="btn btn-primary btn-small" href="#/book" data-nav="book" data-cta="book-showing">Book a Showing</a>
+        </nav>
+      </div>
+      <div class="wrap cat-bar" role="navigation" aria-label="Categories">
+        <a class="btn btn-small btn-secondary" href="#/c/power-of-sale" data-cat="power-of-sale">Power of Sale</a>
+        <a class="btn btn-small btn-secondary" href="#/c/estate" data-cat="estate">Estate Sale</a>
+        <a class="btn btn-small btn-secondary" href="#/c/regular" data-cat="regular">Regular Sale</a>
+        <a class="btn btn-small btn-secondary" href="#/c/lease" data-cat="lease">Lease</a>
+        <a class="btn btn-small btn-secondary" href="#/c/pre-construction" data-cat="pre-construction">Pre-Construction</a>
+        <a class="btn btn-small btn-secondary" href="#/c/off-market" data-cat="off-market">Off Market</a>
+        <a class="btn btn-small btn-secondary" href="#/c/commercial" data-cat="commercial">Commercial</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <noscript>
+        <div class="wrap">
+          <p class="noscript">JavaScript is off, so the map and showing booking are unavailable. Call <a href="tel:+16478789898">647-878-9898</a> or email <a href="mailto:Agillco@gmail.com">Agillco@gmail.com</a>.</p>
+        </div>
+      </noscript>
+
+      <section id="view-home" data-view="home">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="hero-intro">
+              <p class="eyebrow">Greater Toronto Area</p>
+              <h1>GTA homes, hand-picked by Ammy Gill</h1>
+              <ul class="hero-labels" aria-label="Who I help">
+                <li>First-time Buyers</li>
+                <li>Sellers</li>
+                <li>Investors</li>
+                <li>Buyers Adding Properties</li>
+              </ul>
+              <p class="lede hero-covered"><strong>I've got you covered!</strong> My list covers Power of Sale, Estate Sale, Regular Sale, Pre-Construction, Commercial &amp; Off Market Deals.</p>
+              <p id="data-error" class="data-error" hidden></p>
+              <div class="start-cue" aria-hidden="true">
+                <span class="start-cue-label">Start here</span>
+                <svg class="start-cue-arrow" viewBox="0 0 32 40" width="24" height="30" focusable="false"><path d="M16 3 V29" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M6 21 L16 32 L26 21" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="hero-cats start-target" role="navigation" aria-label="Browse by category">
+                <a class="btn btn-primary" href="#/c/power-of-sale" data-cat="power-of-sale">Power of Sale</a>
+                <a class="btn btn-secondary" href="#/c/estate" data-cat="estate">Estate Sale</a>
+                <a class="btn btn-secondary" href="#/c/regular" data-cat="regular">Regular Sale</a>
+                <a class="btn btn-secondary" href="#/c/lease" data-cat="lease">Lease</a>
+                <a class="btn btn-secondary" href="#/c/pre-construction" data-cat="pre-construction">Pre-Construction</a>
+                <a class="btn btn-secondary" href="#/c/off-market" data-cat="off-market">Off Market</a>
+                <a class="btn btn-secondary" href="#/c/commercial" data-cat="commercial">Commercial</a>
+              </div>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#/book" data-cta="book-showing">Book a Showing</a>
+                  </a>
+                </span>
+              </div>
+            </div>
+            <div class="hero-identity">
+              <div class="identity">
+                <img class="headshot" src="/assets/ammy-headshot.png" width="517" height="517" alt="Ammy Gill">
+                <div>
+                  <p class="agent-name">Ammy Gill, Realtor, MBA</p>
+                  <ul class="contact-list">
+                    <li><a href="tel:+16478789898" data-cta="call">647-878-9898</a></li>
+                    <li><a href="mailto:Agillco@gmail.com" data-cta="email">Agillco@gmail.com</a></li>
+                    <li><a href="https://ammygill.ca" data-cta="website">AmmyGill.ca</a></li>
+                  </ul>
+                </div>
+              </div>
+              <img class="hero-logo" src="/assets/royal-lepage-logo.png" width="373" height="179" alt="Royal LePage Certified Realty">
+            </div>
+          </div>
+          <div class="hero-media">
+            <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/hero-poster.jpg" width="1280" height="704" aria-describedby="hero-video-desc">
+              <source src="/assets/hero.mp4" type="video/mp4">
+            </video>
+            <p id="hero-video-desc" class="visually-hidden">Ammy Gill introduces power-of-sale homes. A tablet on a desk shows house listings, with the words Power of Sale, and the line Below Market, Bank Sale Properties, Why Pay More.</p>
+            <button type="button" class="sound-btn" id="sound-btn" aria-controls="hero-video" aria-pressed="false">Play with sound</button>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <ul class="stats">
+            <li><strong data-count>…</strong> <span id="region-counts">active homes</span></li>
+            <li><strong>Any price</strong> <span>no asking-price cap</span></li>
+            <li><strong data-sold-count>…</strong> <span>sold homes</span></li>
+          </ul>
+        </div>
+
+        <section class="wrap section" aria-labelledby="preview-heading">
+          <div class="section-head">
+            <h2 id="preview-heading">Active homes</h2>
+            <a href="#/listings">See all on the map</a>
+          </div>
+          <ul id="home-preview" class="card-grid cols-3"></ul>
+        </section>
+
+        <section class="wrap section" aria-labelledby="sold-teaser-heading">
+          <div class="section-head">
+            <h2 id="sold-teaser-heading">Homes sold</h2>
+            <a href="#/sold">Open the sold list</a>
+          </div>
+          <ul id="home-sold" class="card-grid cols-3"></ul>
+        </section>
+      </section>
+
+      <section id="view-browse" data-view="browse" hidden>
+        <div class="wrap-wide">
+          <header class="page-head">
+            <h1 id="browse-title">Power of sale homes</h1>
+            <p id="browse-lede">The map and the cards stay in sync.</p>
+          </header>
+          <div id="sold-banner" class="sold-banner" hidden>
+            <p id="sold-banner-copy">Sold prices and sold dates are hidden until you sign up. Photos, addresses, and home details stay visible.</p>
+            <button type="button" class="btn btn-primary" id="sold-banner-btn" data-open-sold-form>Sign up free to see sold prices</button>
+          </div>
+          <p id="share-note" class="share-note" hidden></p>
+          <div class="browse-tools" id="browse-tools" hidden>
+            <button type="button" class="text-btn" id="share-favs" data-cta="share-favourites">Copy share link</button>
+            <button type="button" class="text-btn" id="save-shared" hidden>Save these to my favourites</button>
+          </div>
+          <div class="filters">
+            <fieldset id="region-fieldset">
+              <legend>Region</legend>
+              <div class="segmented" id="region-filters" role="group" aria-label="Region"></div>
+            </fieldset>
+            <fieldset class="city-field">
+              <legend>City</legend>
+              <details class="city-filter" id="city-filter">
+                <summary id="city-summary">All cities</summary>
+                <div class="city-panel">
+                  <label class="check"><input type="checkbox" id="city-all" checked> All cities</label>
+                  <div id="city-options"></div>
+                </div>
+              </details>
+            </fieldset>
+            <fieldset>
+              <legend>Property type</legend>
+              <div class="segmented type-chips" role="group" aria-label="Property type">
+                <button type="button" data-type="Detached" aria-pressed="true">Detached</button>
+                <button type="button" data-type="Semi-Detached" aria-pressed="true">Semi-Detached</button>
+                <button type="button" data-type="Townhouse" aria-pressed="true">Townhouse</button>
+                <button type="button" data-type="Condo" aria-pressed="true">Condo</button>
+                <button type="button" data-type="Land" aria-pressed="true">Land</button>
+                <button type="button" data-type="Farm" aria-pressed="true">Farm</button>
+                <button type="button" data-type="Commercial" aria-pressed="true">Commercial</button>
+              </div>
+            </fieldset>
+            <label class="price-group">
+              <span>Min price</span>
+              <select id="min-price" aria-label="Minimum price">
+                <option value="any">Any</option>
+                <option value="100000">$100,000</option>
+                <option value="200000">$200,000</option>
+                <option value="300000">$300,000</option>
+                <option value="400000">$400,000</option>
+                <option value="500000">$500,000</option>
+                <option value="600000">$600,000</option>
+                <option value="700000">$700,000</option>
+                <option value="800000">$800,000</option>
+                <option value="900000">$900,000</option>
+                <option value="1000000">$1,000,000</option>
+                <option value="1250000">$1,250,000</option>
+                <option value="1500000">$1,500,000</option>
+                <option value="2000000">$2,000,000</option>
+                <option value="2500000">$2,500,000</option>
+                <option value="3000000">$3,000,000</option>
+                <option value="3m+">$3M+</option>
+              </select>
+            </label>
+            <label class="price-group">
+              <span>Max price</span>
+              <select id="max-price" aria-label="Maximum price">
+                <option value="any">Any</option>
+                <option value="100000">$100,000</option>
+                <option value="200000">$200,000</option>
+                <option value="300000">$300,000</option>
+                <option value="400000">$400,000</option>
+                <option value="500000">$500,000</option>
+                <option value="600000">$600,000</option>
+                <option value="700000">$700,000</option>
+                <option value="800000">$800,000</option>
+                <option value="900000">$900,000</option>
+                <option value="1000000">$1,000,000</option>
+                <option value="1250000">$1,250,000</option>
+                <option value="1500000">$1,500,000</option>
+                <option value="2000000">$2,000,000</option>
+                <option value="2500000">$2,500,000</option>
+                <option value="3000000">$3,000,000</option>
+                <option value="3m+">$3M+</option>
+              </select>
+            </label>
+            <details class="more-filters" id="more-filters">
+              <summary id="more-summary">More filters</summary>
+              <div class="more-panel">
+                <label class="sort-group"><span>Bedrooms</span><select id="f-beds" aria-label="Bedrooms"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+                <label class="check dens-check"><input type="checkbox" id="f-dens"> Count dens and basement bedrooms</label>
+                <label class="sort-group"><span>Baths</span><select id="f-baths" aria-label="Bathrooms"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+                <label class="sort-group"><span>Min sq ft</span><select id="f-sqmin" aria-label="Minimum square feet"><option value="">Any</option><option value="500">500</option><option value="750">750</option><option value="1000">1,000</option><option value="1250">1,250</option><option value="1500">1,500</option><option value="2000">2,000</option><option value="2500">2,500</option><option value="3000">3,000</option><option value="4000">4,000</option><option value="5000">5,000</option></select></label>
+                <label class="sort-group"><span>Max sq ft</span><select id="f-sqmax" aria-label="Maximum square feet"><option value="">Any</option><option value="500">500</option><option value="750">750</option><option value="1000">1,000</option><option value="1250">1,250</option><option value="1500">1,500</option><option value="2000">2,000</option><option value="2500">2,500</option><option value="3000">3,000</option><option value="4000">4,000</option><option value="5000">5,000</option></select></label>
+                <label class="sort-group"><span>Lot frontage</span><select id="f-front" aria-label="Minimum lot frontage"><option value="">Any</option><option value="20">20+ ft</option><option value="25">25+ ft</option><option value="30">30+ ft</option><option value="40">40+ ft</option><option value="50">50+ ft</option><option value="60">60+ ft</option><option value="80">80+ ft</option><option value="100">100+ ft</option></select></label>
+                <label class="sort-group" id="own-group" hidden><span>Ownership</span><select id="f-own" aria-label="Townhouse ownership"><option value="">Any</option><option value="freehold">Freehold</option><option value="maintenance">Maintenance fee (condo townhouse)</option></select></label>
+                <label class="sort-group" id="fee-group" hidden><span>Max maintenance fee</span><select id="f-feemax" aria-label="Maximum monthly maintenance fee"><option value="">Any</option><option value="300">$300/mo</option><option value="400">$400/mo</option><option value="500">$500/mo</option><option value="600">$600/mo</option><option value="800">$800/mo</option><option value="1000">$1,000/mo</option></select></label>
+                <label class="sort-group" id="age-group"><span>Age of property</span><select id="f-age" aria-label="Age of property"><option value="">Any</option><option value="new">New (0&ndash;5)</option><option value="6-15">6&ndash;15 years</option><option value="16-30">16&ndash;30 years</option><option value="31-50">31&ndash;50 years</option><option value="51-99">51&ndash;99 years</option><option value="100">100+ years</option></select></label>
+                <label class="sort-group"><span>Basement</span><select id="f-bsmt" aria-label="Basement"><option value="">Any</option><option value="finished">Finished</option><option value="unfinished">Unfinished</option><option value="none">None</option></select></label>
+                <label class="sort-group comm-group"><span>Community</span><input id="f-comm" type="search" list="comm-options" placeholder="e.g. Fletcher's Meadow" autocomplete="off" aria-label="Community or neighbourhood"><datalist id="comm-options"></datalist></label>
+                <button type="button" class="text-btn" id="reset-more">Reset these filters</button>
+              </div>
+            </details>
+            <label class="sort-group" id="year-filter" hidden>
+              <span>Completion</span>
+              <select id="completion-year" aria-label="Completion year">
+                <option value="all">Any year</option>
+              </select>
+            </label>
+            <label class="sort-group">
+              <span>Sort</span>
+              <select id="sort">
+                <option value="asc">Price: low to high</option>
+                <option value="desc">Price: high to low</option>
+              </select>
+            </label>
+          </div>
+          <div class="result-row">
+            <p id="result-count" aria-live="polite">Homes</p>
+            <button type="button" class="text-btn" id="reset-filters" hidden>Reset filters</button>
+          </div>
+          <p id="filter-note" class="filter-note" hidden></p>
+          <div class="listings-grid">
+            <div>
+              <div id="map" role="region" aria-label="Map of listings"></div>
+              <p class="map-legend" id="map-legend"></p>
+            </div>
+            <div class="cards-scroll">
+              <ul id="cards" class="card-grid"></ul>
+              <div class="load-row">
+                <button type="button" class="btn btn-secondary" id="load-cities" hidden>Load more cities</button>
+                <button type="button" class="btn btn-secondary" id="load-more" hidden>Load more</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-offmarket" data-view="offmarket" hidden>
+        <div class="om-hero">
+          <div class="wrap om-hero-inner">
+            <div class="om-hero-copy">
+              <p class="eyebrow">Private access</p>
+              <h1>Off-Market &amp; Exclusive Properties</h1>
+              <p class="om-lede">Some of the best homes in the GTA sell quietly, before they reach MLS or without ever being listed. Ammy Gill of Royal LePage Certified Realty can put you in front of them, whether you are buying or selling.</p>
+              <ul class="om-points">
+                <li><strong>Early access.</strong> Hear about private opportunities first.</li>
+                <li><strong>Less noise.</strong> Fewer showings and no public sign on the lawn.</li>
+                <li><strong>Discretion.</strong> Sellers choose who sees their home and when.</li>
+              </ul>
+              <div class="om-cta-row">
+                <a class="btn btn-primary" href="#om-buyer-panel" data-om-jump="om-buyer-form" data-cta="om-buyer-jump">Get off-market access</a>
+                <a class="btn btn-light" href="#om-seller-panel" data-om-jump="om-seller-form" data-cta="om-seller-jump">Sell your home off-market</a>
+              </div>
+            </div>
+            <div class="om-agent">
+              <img class="headshot" src="/assets/ammy-headshot.png" width="517" height="517" alt="Ammy Gill" loading="lazy">
+              <p class="om-agent-name">Ammy Gill, MBA</p>
+              <p class="om-agent-sub">Realtor, Royal LePage Certified Realty</p>
+              <img class="om-logo" src="/assets/royal-lepage-logo.png" width="373" height="179" alt="Royal LePage Certified Realty" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="wrap om-body">
+          <section id="om-listings-wrap" aria-labelledby="om-listings-h" hidden>
+            <h2 id="om-listings-h">Available privately</h2>
+            <ul id="om-listings" class="card-grid"></ul>
+          </section>
+          <p id="om-empty" class="om-empty">New private opportunities are shared with registered contacts first. Join the list below and you will hear about them before they go anywhere else.</p>
+          <div class="om-forms">
+            <section class="panel om-panel" id="om-buyer-panel" aria-labelledby="om-buyer-h">
+              <h2 id="om-buyer-h">Get off-market access</h2>
+              <p class="om-panel-sub">Tell Ammy what you are looking for. She will reach out when something private matches.</p>
+              <form id="om-buyer-form" name="offmarket-leads" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                <input type="hidden" name="form-name" value="offmarket-leads">
+                <input type="hidden" name="subject" value="New off-market access request from Power of Sale Homes">
+                <p class="hp"><label>Don't fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field"><label for="omb-name">Name</label><input id="omb-name" name="name" type="text" maxlength="120" autocomplete="name" required><p class="field-error" hidden></p></div>
+          <div class="field"><label for="omb-phone">Phone</label><input id="omb-phone" name="phone" type="tel" maxlength="120" inputmode="tel" autocomplete="tel" required><p class="field-error" hidden></p></div>
+          <div class="field"><label for="omb-email">Email</label><input id="omb-email" name="email" type="email" maxlength="120" autocomplete="email" required><p class="field-error" hidden></p></div>
+          <div class="field"><label for="omb-cities">Desired cities</label><input id="omb-cities" name="cities" type="text" maxlength="120" placeholder="e.g. Brampton, Mississauga, Toronto"><p class="field-error" hidden></p></div>
+          <div class="field"><label for="omb-type">Property type</label><select id="omb-type" name="property_type"><option value="">Any</option><option value="Detached">Detached</option><option value="Semi-Detached">Semi-Detached</option><option value="Townhouse">Townhouse</option><option value="Condo">Condo</option><option value="Multi-unit / investment">Multi-unit / investment</option><option value="Land">Land</option><option value="Commercial">Commercial</option></select><p class="field-error" hidden></p></div>
+          <div class="field"><label for="omb-budget">Budget</label><select id="omb-budget" name="budget"><option value="">Select a range</option><option value="Under $750K">Under $750K</option><option value="$750K - $1M">$750K &ndash; $1M</option><option value="$1M - $1.5M">$1M &ndash; $1.5M</option><option value="$1.5M - $2M">$1.5M &ndash; $2M</option><option value="$2M - $3M">$2M &ndash; $3M</option><option value="$3M+">$3M+</option></select><p class="field-error" hidden></p></div>
+                <p class="form-alert" data-om-alert hidden></p>
+                <button class="btn btn-primary" type="submit">Request access</button>
+              </form>
+              <div class="om-thanks" data-om-thanks hidden tabindex="-1">
+                <h3>Thank you. You are on the list.</h3>
+                <p>Ammy will be in touch personally. Prefer to talk now? Call <a href="tel:+16478789898" data-cta="call">647-878-9898</a>.</p>
+              </div>
+            </section>
+            <section class="panel om-panel" id="om-seller-panel" aria-labelledby="om-seller-h">
+              <h2 id="om-seller-h">Sell your home off-market</h2>
+              <p class="om-panel-sub">Quietly test the market with qualified buyers before, or instead of, a public listing.</p>
+              <form id="om-seller-form" name="offmarket-sellers" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                <input type="hidden" name="form-name" value="offmarket-sellers">
+                <input type="hidden" name="subject" value="New off-market seller enquiry from Power of Sale Homes">
+                <p class="hp"><label>Don't fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field"><label for="oms-name">Name</label><input id="oms-name" name="name" type="text" maxlength="120" autocomplete="name" required><p class="field-error" hidden></p></div>
+          <div class="field"><label for="oms-phone">Phone</label><input id="oms-phone" name="phone" type="tel" maxlength="120" inputmode="tel" autocomplete="tel" required><p class="field-error" hidden></p></div>
+          <div class="field"><label for="oms-email">Email</label><input id="oms-email" name="email" type="email" maxlength="120" autocomplete="email" required><p class="field-error" hidden></p></div>
+          <div class="field"><label for="oms-address">Property address</label><input id="oms-address" name="address" type="text" maxlength="120" autocomplete="street-address" required><p class="field-error" hidden></p></div>
+          <div class="field"><label for="oms-timeline">Timeline</label><select id="oms-timeline" name="timeline"><option value="">Select a timeline</option><option value="As soon as possible">As soon as possible</option><option value="1-3 months">1&ndash;3 months</option><option value="3-6 months">3&ndash;6 months</option><option value="6+ months">6+ months</option><option value="Just exploring">Just exploring</option></select><p class="field-error" hidden></p></div>
+                <p class="form-alert" data-om-alert hidden></p>
+                <button class="btn btn-primary" type="submit">Talk to Ammy</button>
+              </form>
+              <div class="om-thanks" data-om-thanks hidden tabindex="-1">
+                <h3>Thank you. Ammy will contact you.</h3>
+                <p>Your details stay private. Prefer to talk now? Call <a href="tel:+16478789898" data-cta="call">647-878-9898</a>.</p>
+              </div>
+            </section>
+          </div>
+          <p class="form-fine om-fine">Ammy Gill, Royal LePage Certified Realty. Off-market and exclusive opportunities are not guaranteed and depend on what is available at the time.</p>
+        </div>
+      </section>
+      <section id="view-commercial" data-view="commercial" hidden>
+        <div class="wrap commercial-wrap">
+          <div class="panel commercial-card">
+            <p class="eyebrow">Commercial</p>
+            <h1>Commercial listings coming soon</h1>
+            <p class="lede">Ammy is putting together commercial opportunities across the GTA, including retail, office, industrial and investment properties. Want to hear first, or talk about a commercial purchase, sale or lease now?</p>
+            <div class="commercial-actions">
+              <a class="btn btn-primary" href="#/book" data-cta="book-consultation">Book a consultation</a>
+              <a class="btn btn-secondary" href="tel:+16478789898" data-cta="call">Call 647-878-9898</a>
+              <a class="btn btn-secondary" href="mailto:Agillco@gmail.com?subject=Commercial%20property%20enquiry" data-cta="email">Email Ammy</a>
+            </div>
+            <p class="form-fine">Ammy Gill, Royal LePage Certified Realty, Brokerage.</p>
+          </div>
+        </div>
+      </section>
+      <section id="view-detail" data-view="detail" hidden></section>
+      <section id="view-book" data-view="book" hidden></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <img class="footer-logo" src="/assets/royal-lepage-logo.png" width="373" height="179" alt="Royal LePage Certified Realty">
+          <p class="legal-name">Royal LePage Certified Realty, Independently Owned &amp; Operated Brokerage</p>
+          <address class="brokerage-address">4 McLaughlin Rd S #10, Brampton, ON L6Y 3B2</address>
+        </div>
+        <div>
+          <p class="agent-name">Ammy Gill, Realtor, MBA</p>
+          <ul class="contact-list">
+            <li><a href="tel:+16478789898" data-cta="call">647-878-9898</a></li>
+            <li><a href="mailto:Agillco@gmail.com" data-cta="email">Agillco@gmail.com</a></li>
+            <li><a href="https://ammygill.ca" data-cta="website">AmmyGill.ca</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap">
+        <p class="disclaimer">Sold prices and sold dates stay hidden until you sign up. Listing details are for general interest and are not guaranteed. Listings are not necessarily Ammy Gill's own.</p>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- Floating home value button -->
+  <button type="button" class="hv-fab" id="hv-open" data-cta="home-value-open" aria-haspopup="dialog" aria-controls="hv-layer">
+    <span class="hv-fab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></span>
+    <span class="hv-fab-text"><strong>Want to know your house value?</strong><span>Click for a free report</span></span>
+  </button>
+  <div id="hv-layer" class="hv-layer" role="dialog" aria-modal="true" aria-labelledby="hv-heading" hidden>
+    <div class="hv-card panel">
+      <button type="button" class="hv-close" id="hv-close" aria-label="Close">&times;</button>
+      <p class="eyebrow">Free home value report</p>
+      <h2 id="hv-heading">What's your home worth?</h2>
+      <p class="hv-sub">Tell Ammy about your home and she will prepare a free, no-obligation value report.</p>
+      <form id="hv-form" name="home-value-leads" method="POST" action="/" novalidate>
+        <input type="hidden" name="form-name" value="home-value-leads">
+        <input type="hidden" name="subject" value="New home value report request">
+        <p class="hp"><label>Don't fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field"><label for="hv-name">Name</label><input id="hv-name" name="name" type="text" autocomplete="name" maxlength="80" required><p class="field-error" hidden></p></div>
+        <div class="field"><label for="hv-email">Email address</label><input id="hv-email" name="email" type="email" autocomplete="email" maxlength="120" required><p class="field-error" hidden></p></div>
+        <div class="field"><label for="hv-phone">Phone number</label><input id="hv-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required><p class="field-error" hidden></p></div>
+        <div class="field"><label for="hv-address">House address</label><input id="hv-address" name="address" type="text" autocomplete="street-address" maxlength="160" required><p class="field-error" hidden></p></div>
+        <p class="form-alert" id="hv-alert" hidden></p>
+        <button class="btn btn-primary hv-submit" type="submit">Get my free report</button>
+        <p class="form-fine">Prefer to talk? Call <a href="tel:+16478789898" data-cta="call">647-878-9898</a>.</p>
+      </form>
+      <div class="om-thanks" id="hv-thanks" hidden tabindex="-1">
+        <h3>Thank you. Your request is in.</h3>
+        <p>Ammy will prepare your free home value report and be in touch. Questions? Call <a href="tel:+16478789898" data-cta="call">647-878-9898</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Static copy so Netlify Forms detects home-value-leads. -->
+  <form name="home-value-leads" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="home-value-leads">
+    <input type="hidden" name="subject" value="New home value report request">
+    <input name="bot-field">
+    <input type="text" name="name">
+    <input type="email" name="email">
+    <input type="tel" name="phone">
+    <input type="text" name="address">
+  </form>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/vendor/leaflet.markercluster/leaflet.markercluster.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

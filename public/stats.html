@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stats | Power of Sale Homes</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#EC1E28">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/extras.css">
+</head>
+<body class="page-stats">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/royal-lepage-logo.png" width="373" height="179" alt="Royal LePage Certified Realty">
+        <span class="site-name">Power of Sale Homes</span>
+      </a>
+      <p class="site-nav" style="margin:0;font-weight:700">Stats</p>
+    </div>
+  </header>
+  <main id="main" class="wrap" style="padding-bottom:2rem">
+    <header class="page-head">
+      <h1>Site stats</h1>
+      <p class="quiet">First-party counts for this site. This page is unlisted.</p>
+    </header>
+    <form id="key-form" class="key-form panel">
+      <label for="stats-key">Stats key</label>
+      <input id="stats-key" type="password" autocomplete="current-password" required>
+      <button class="btn btn-primary" type="submit">Show stats</button>
+      <p id="key-error" class="form-alert" hidden></p>
+    </form>
+    <div id="dashboard" hidden>
+      <div class="result-row">
+        <p id="generated" class="quiet"></p>
+        <button type="button" class="text-btn" id="forget-key">Forget key</button>
+      </div>
+      <div class="stats-grid" id="totals"></div>
+      <section class="panel" aria-labelledby="days-h">
+        <h2 id="days-h">Visitors and page views</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Day</th><th>Visitors</th><th>Page views</th><th>Open</th><th>VIP</th></tr></thead>
+            <tbody id="days"></tbody>
+          </table>
+        </div>
+      </section>
+      <div class="split">
+        <section class="panel" aria-labelledby="open-vip-h">
+          <h2 id="open-vip-h">Open vs VIP</h2>
+          <div id="entry-bars"></div>
+        </section>
+        <section class="panel" aria-labelledby="cta-h">
+          <h2 id="cta-h">CTA clicks</h2>
+          <div id="ctas"></div>
+        </section>
+        <section class="panel" aria-labelledby="views-h">
+          <h2 id="views-h">Top listings viewed</h2>
+          <div id="top-views"></div>
+        </section>
+        <section class="panel" aria-labelledby="favs-h">
+          <h2 id="favs-h">Top favourited</h2>
+          <div id="top-favs"></div>
+        </section>
+      </div>
+      <section class="panel" aria-labelledby="categories-h">
+        <h2 id="categories-h">Category clicks</h2>
+        <div id="categories"></div>
+      </section>
+      <section class="panel" aria-labelledby="filters-h">
+        <h2 id="filters-h">Recent filters</h2>
+        <div id="filters"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/js/stats.js"></script>
+</body>
+</html>

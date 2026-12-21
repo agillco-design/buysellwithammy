@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /data/power-of-sale/sold.json
+Disallow: /data/estate/sold.json
+Disallow: /stats
