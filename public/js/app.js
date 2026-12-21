@@ -1157,10 +1157,27 @@ function initOffMarketMap(rows) {
   if (omMarkers.length) omMap.fitBounds(L.featureGroup(omMarkers).getBounds().pad(0.2));
 }
 function setupOffMarketViewToggle() {
+  var wrap = document.getElementById("om-listings-wrap");
+  var listEl = document.getElementById("om-listings");
+  if (!wrap || !listEl) return;
+
+  // Inject buttons and map container if they are missing
+  if (!document.getElementById("om-view-list")) {
+    var bar = document.createElement("div");
+    bar.style.cssText = "margin:1rem 0 1.5rem;display:flex;gap:0.5rem;";
+    bar.innerHTML = '<button id="om-view-list" class="btn btn-primary" style="background:#d4b07a;color:#12100e;">List View</button><button id="om-view-map" class="btn" style="background:#f6f1e8;color:#12100e;border:1px solid #d4b07a;">Map View</button>';
+    listEl.parentNode.insertBefore(bar, listEl);
+  }
+  if (!document.getElementById("om-map")) {
+    var mapDiv = document.createElement("div");
+    mapDiv.id = "om-map";
+    mapDiv.style.cssText = "height:520px;border-radius:8px;margin-bottom:1.5rem;display:none;border:1px solid #e5e0d8;";
+    listEl.parentNode.insertBefore(mapDiv, listEl);
+  }
+
   var listBtn = document.getElementById("om-view-list");
   var mapBtn = document.getElementById("om-view-map");
   var mapEl = document.getElementById("om-map");
-  var listEl = document.getElementById("om-listings");
   if (!listBtn || !mapBtn) return;
   listBtn.onclick = function () {
     mapEl.style.display = "none";
