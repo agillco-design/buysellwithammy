@@ -11,8 +11,10 @@
     "price": 0,
     "priceNote": "Please Contact",
     "sqft": "1.027 ac",
-    "description": "Ranch design with outdoor pool & shed. Minutes to new Costco at Mayfield & Creditview. Zoning A1. Frontage 150.42 ft × Depth 303.16 ft.",
-    "photoUrls": ["/images/off-market/creditview-mayfield.jpg"]
+    "description": "Ranch design with outdoor pool & shed. Minutes to new Costco at Mayfield & Creditview. Zoning A1. Frontage 150.42 ft \u00d7 Depth 303.16 ft.",
+    "photoUrls": [
+      "/1.jpg"
+    ]
   },
   {
     "id": "om-creditview-rmd",
@@ -26,8 +28,10 @@
     "price": 0,
     "priceNote": "Please Contact",
     "sqft": "1.027 ac",
-    "description": "The property is designated as part of the Alloa Secondary Plan. Zoning is RMD-686-H39A-H39B. The holding provisions will be lifted once certain conditions are met, at which point the site opens up for high-flexibility urban development. What you can build once unlocked: Housing: Detached, semi-detached, townhouses (standard, rear-lane, stacked, back-to-back), multiplexes (up to 8 units), apartments, live-work units, and seniors' or long-term care residences. Commercial & retail: Mixed-use buildings, retail stores, grocery stores, restaurants, bakeries, banks, offices, and hotels (drive-throughs, car washes, and gas bars are only permitted if the lot abuts Mayfield Road). Community & health: Medical clinics, fitness centres, vet clinics, daycares, schools, places of worship, and parks. Frontage 150.42 ft × Depth 303.16 ft. Minutes to new Costco.",
-    "photoUrls": ["/images/off-market/creditview-rmd.jpg"]
+    "description": "The property is designated as part of the Alloa Secondary Plan. Zoning is RMD-686-H39A-H39B. The holding provisions will be lifted once certain conditions are met, at which point the site opens up for high-flexibility urban development. What you can build once unlocked: Housing: Detached, semi-detached, townhouses (standard, rear-lane, stacked, back-to-back), multiplexes (up to 8 units), apartments, live-work units, and seniors' or long-term care residences. Commercial & retail: Mixed-use buildings, retail stores, grocery stores, restaurants, bakeries, banks, offices, and hotels (drive-throughs, car washes, and gas bars are only permitted if the lot abuts Mayfield Road). Community & health: Medical clinics, fitness centres, vet clinics, daycares, schools, places of worship, and parks. Frontage 150.42 ft \u00d7 Depth 303.16 ft. Minutes to new Costco.",
+    "photoUrls": [
+      "/3.jpg"
+    ]
   },
   {
     "id": "om-mississauga-mayfield",
@@ -41,8 +45,10 @@
     "price": 0,
     "priceNote": "Please Contact",
     "sqft": "1.027 ac",
-    "description": "Close to proposed Highway 413 and employment land. Alloa Secondary Plan area. Zoning A1. Frontage 150.42 ft × Depth 303.16 ft.",
-    "photoUrls": ["/images/off-market/mississauga-mayfield.jpg"]
+    "description": "Close to proposed Highway 413 and employment land. Alloa Secondary Plan area. Zoning A1. Frontage 150.42 ft \u00d7 Depth 303.16 ft.",
+    "photoUrls": [
+      "/2.jpg"
+    ]
   },
   {
     "id": "om-king-kennedy-rr",
@@ -56,8 +62,10 @@
     "price": 0,
     "priceNote": "Please Contact",
     "sqft": "1.027 ac",
-    "description": "Three-car garage. Designated Prestige Employment Area in Future Caledon Official Plan (Mayfield West Secondary Plan). Zoning continues as RR. Frontage 150 ft × Depth 300 ft.",
-    "photoUrls": ["/images/off-market/king-kennedy-rr.jpg"]
+    "description": "Three-car garage. Designated Prestige Employment Area in Future Caledon Official Plan (Mayfield West Secondary Plan). Zoning continues as RR. Frontage 150 ft \u00d7 Depth 300 ft.",
+    "photoUrls": [
+      "/4.jpg"
+    ]
   },
   {
     "id": "om-king-kennedy-small",
@@ -71,8 +79,10 @@
     "price": 0,
     "priceNote": "Please Contact",
     "sqft": "0.501 ac",
-    "description": "Lots of upgrades, beautiful patio, double garage. Prestige Employment Area. Zoning A1/RR. Frontage 100 ft × Depth 219.47 ft.",
-    "photoUrls": ["/images/off-market/king-kennedy-small.jpg"]
+    "description": "Lots of upgrades, beautiful patio, double garage. Prestige Employment Area. Zoning A1/RR. Frontage 100 ft \u00d7 Depth 219.47 ft.",
+    "photoUrls": [
+      "/5.jpg"
+    ]
   },
   {
     "id": "om-humber-large",
@@ -87,7 +97,9 @@
     "priceNote": "Please Contact",
     "sqft": "23.185 ac",
     "description": "Residence with farm outbuildings. Bigger land; rear has strong housing development potential. Close to proposed Highway 413, Bolton, and employment land. Zoning A1 Farm / RMD.",
-    "photoUrls": ["/images/off-market/humber-large.jpg"]
+    "photoUrls": [
+      "/6.png"
+    ]
   },
   {
     "id": "om-humber-346",
@@ -102,7 +114,9 @@
     "priceNote": "Please Contact",
     "sqft": "3.462 ac",
     "description": "~4,400 SF house. Designated New Employment Area and Knowledge & Innovation Corridor in Caledon Draft Official Plan. Immediately north of Prologis 198-acre industrial site. Frontage 199.60 ft. Zoning A1/EPA2.",
-    "photoUrls": ["/images/off-market/humber-346.jpg"]
+    "photoUrls": [
+      "/7.png"
+    ]
   },
   {
     "id": "om-humber-ranch",
@@ -117,7 +131,9 @@
     "priceNote": "Please Contact",
     "sqft": "1.004 ac",
     "description": "~2,000 sq ft + finished basement. Furnace, windows & doors recently replaced. 2 extra-large shed/garage structures. Frontage 167.30 ft. Zoning A1.",
-    "photoUrls": ["/images/off-market/humber-ranch.jpg"]
+    "photoUrls": [
+      "/8.jpg"
+    ]
   },
   {
     "id": "om-humber-sidesplit",
@@ -131,7 +147,9 @@
     "price": 0,
     "priceNote": "Please Contact",
     "sqft": "1.607 ac",
-    "description": "~3,500 sq ft 4-level side-split with finished basement. Shop & shed in the rear. Frontage 175 ft × Depth 400 ft. Zoning A1.",
-    "photoUrls": ["/images/off-market/humber-sidesplit.jpg"]
+    "description": "~3,500 sq ft 4-level side-split with finished basement. Shop & shed in the rear. Frontage 175 ft \u00d7 Depth 400 ft. Zoning A1.",
+    "photoUrls": [
+      "/9.jpg"
+    ]
   }
 ]

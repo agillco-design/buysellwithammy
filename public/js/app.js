@@ -1089,7 +1089,7 @@ function renderBook(id) {
     btn.onclick = function () {
       var overlay = document.createElement("div");
       overlay.style.cssText = "position:fixed;inset:0;background:rgba(18,16,14,0.94);z-index:9999;display:flex;align-items:center;justify-content:center;";
-      overlay.innerHTML = '<div style="position:relative;width:90%;max-width:960px;"><video controls autoplay style="width:100%;border-radius:8px;background:#000;" src="/videos/Highway-413-Corridor-Ammy-Gill.mp4"></video><button style="position:absolute;top:-14px;right:-14px;background:#d4b07a;color:#12100e;border:none;width:38px;height:38px;border-radius:50%;font-weight:bold;cursor:pointer;font-size:20px;line-height:1;">×</button></div>';
+      overlay.innerHTML = '<div style="position:relative;width:90%;max-width:960px;"><video controls autoplay style="width:100%;border-radius:8px;background:#000;" src="/Highway-413-Corridor-Ammy-Gill.mp4"></video><button style="position:absolute;top:-14px;right:-14px;background:#d4b07a;color:#12100e;border:none;width:38px;height:38px;border-radius:50%;font-weight:bold;cursor:pointer;font-size:20px;line-height:1;">×</button></div>';
       var closeBtn = overlay.querySelector("button");
       closeBtn.onclick = function () { overlay.remove(); };
       overlay.onclick = function (e) { if (e.target === overlay) overlay.remove(); };
